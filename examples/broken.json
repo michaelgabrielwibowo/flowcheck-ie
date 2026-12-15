@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "unit": "minutes",
+  "resources": [
+    "Saw",
+    "Drill",
+    "Bench"
+  ],
+  "operations": [
+    {
+      "id": "cut",
+      "resource": "Saw",
+      "duration": 4,
+      "after": [],
+      "start": 0
+    },
+    {
+      "id": "drill",
+      "resource": "Drill",
+      "duration": 6,
+      "after": [
+        "cut"
+      ],
+      "start": 4
+    },
+    {
+      "id": "deburr",
+      "resource": "Bench",
+      "duration": 3,
+      "after": [
+        "drill"
+      ],
+      "start": 5
+    },
+    {
+      "id": "inspect",
+      "resource": "Bench",
+      "duration": 2,
+      "after": [
+        "deburr"
+      ],
+      "start": 6
+    }
+  ]
+}
