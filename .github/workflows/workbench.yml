@@ -1,0 +1,25 @@
+name: Rust engineering workbench
+on:
+  push:
+    paths: ["workbench/**", ".github/workflows/workbench.yml"]
+  pull_request:
+    paths: ["workbench/**", ".github/workflows/workbench.yml"]
+permissions:
+  contents: read
+jobs:
+  rust_and_wasm:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: workbench
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: rustup toolchain install 1.85.1 --profile minimal --target wasm32-unknown-unknown
+      - run: cargo +1.85.1 test --locked
+      - run: cargo +1.85.1 build --locked
+      - run: node verify.cjs
+      - run: cargo +1.85.1 build --locked --release --lib --target wasm32-unknown-unknown
+      - run: node build.cjs && node verify.cjs

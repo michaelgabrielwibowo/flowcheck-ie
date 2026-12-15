@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- POLICY -->
+<title>Open Engineering Workbench</title>
+<style>
+:root{color-scheme:light;--ink:#132638;--muted:#466072;--blue:#154a84;--paper:#fff;--line:#cddce6;--bg:#ebf1f5;--bad:#872f27;--good:#215d49}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:1rem/1.55 system-ui,sans-serif}
+header{background:#10263b;color:white;padding:clamp(22px,5vw,62px) max(18px,calc((100vw - 1150px)/2)) 28px}
+header p{margin:.55em 0;color:#c9dce9}.kicker{font-size:.77rem;letter-spacing:.16em;font-weight:800;color:#9dcaf0}h1{font-size:clamp(2.1rem,5vw,4.35rem);margin:.18em 0;letter-spacing:-.05em;line-height:1.03}
+a{color:var(--blue)}header a{color:#b3ddff}.layout{max-width:1190px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(180px,245px) minmax(0,1fr);gap:18px}
+nav{display:grid;align-content:start;gap:8px}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #8399a9;border-radius:8px;min-width:0;padding:7px 9px}
+button{cursor:pointer;font-weight:650}button[aria-pressed=true],.primary{border-color:var(--blue);background:var(--blue);color:white}button:disabled{cursor:not-allowed;opacity:.6}
+nav button{text-align:left;display:grid;gap:0}nav small{font-size:.76rem;font-weight:500}nav .glyph{float:left;font-size:1.2em;margin-right:.4em}
+:focus-visible{outline:3px solid #277dc2;outline-offset:2px}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,24px);min-width:0;margin-bottom:14px}.law{font:650 .98rem/1.55 ui-monospace,monospace;background:#eef5fa;padding:.65em .85em;border-radius:7px;overflow-wrap:anywhere}h2,h3,p{margin:.28em 0 .65em}h2{font-size:1.85rem;line-height:1.12;letter-spacing:-.028em}h3{font-size:1.11rem}.muted,.help{color:var(--muted)}.help{font-size:.9rem}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:14px}.control{display:grid;gap:4px}.control div{display:grid;grid-template-columns:minmax(62px,1fr) auto;gap:5px}.unit{max-width:130px}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin:.8em 0}.results{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}.metric{border-left:3px solid #6da5cc;background:#edf5fb;padding:9px 12px;overflow-wrap:anywhere}.number{font-size:1.25rem;font-weight:750;font-variant-numeric:tabular-nums}.bad{color:var(--bad)}.good{color:var(--good)}
+td input{width:100%}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:3px;vertical-align:top}.table-wrap{overflow:auto}footer{max-width:1190px;margin:auto;padding:0 20px 20px;color:var(--muted);font-size:.88rem}details{margin-top:.65em}summary{cursor:pointer;font-weight:650}
+@media(max-width:760px){.layout{grid-template-columns:1fr;padding:12px}nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}nav button{padding:6px 8px;font-size:.85rem}header{padding-left:16px;padding-right:16px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}table,tbody{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin:6px 0;padding:5px;border-radius:8px}td::before{content:attr(data-label);display:block;color:var(--muted);font-size:.82rem}}
+</style></head>
+<body><header><div class="kicker">OPEN ENGINEERING TOOLS · RUST / WASM · 01</div><h1>Engineering<br>Workbench</h1><p>One place to run engineering models, see their assumptions, and check the result.</p><a href="https://github.com/michaelgabrielwibowo/flowcheck-ie/tree/main/workbench">Source &amp; agent interface</a></header>
+<main class="layout"><nav id="labs" aria-label="Engineering labs"></nav><div>
+<section class="card"><div id="field" class="kicker"></div><h2 id="name">Loading the Rust labs…</h2><p id="intro" class="muted"></p><p id="law" class="law"></p><details open><summary>Model assumptions</summary><p id="assume" class="help"></p></details></section>
+<section class="card" aria-labelledby="experiment"><h3 id="experiment">Experiment</h3><div id="form"></div><div id="actions" class="actions"></div></section>
+<section class="card" aria-labelledby="reportTitle"><h3 id="reportTitle">Result</h3><div id="report" aria-live="polite">Loading…</div></section>
+</div></main><footer>Educational models only. Not design, safety, or compliance approval. Calculations and unit checks run locally in Rust; inputs are not uploaded.</footer>
+<!-- SCRIPT -->
+</body></html>

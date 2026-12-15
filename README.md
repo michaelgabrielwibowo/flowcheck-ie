@@ -2,6 +2,8 @@
 
 **Check the process plan before you optimize it.**
 
+**New:** [Open Engineering Workbench](https://michaelgabrielwibowo.github.io/flowcheck-ie/workbench/) brings six physics and engineering labs together using Rust. [Source and CLI](workbench/README.md).
+
 A manufacturing engineer or student can describe operations, prerequisites and single-capacity resources, then find errors before passing the model to a scheduler. With start times, FlowCheck also checks whether the proposed timeline obeys those rules.
 
 ## Try it in 60 seconds
