@@ -13,6 +13,7 @@ const inputs=keys.map((name,i)=>{
 let model={...DEFAULT_SCENE},wire,until=3,playing=false,raf=0,epoch=0,meshEpoch=0,sceneEpoch=0;
 let api;
 const values=()=>keys.map(k=>model[k]);
+const timeFromSlider=()=>until*Number($("time").value)/1000;
 const val=(field,t)=>api.ramp_value(field,...values(),t);
 const round=(x,n=3)=>Number(x).toFixed(n);
 const canvas=$("canvas"), ctx=canvas.getContext("2d");
@@ -81,7 +82,7 @@ function configure(next){
  if(Number.isNaN(api.ramp_value(0,...params,0)))throw Error("Outside the model: length 0.05–100 m, angle 0–85°, mass 0.01–100,000 kg, gravity 0.01–100 m/s², and 0 ≤ μk ≤ μs ≤ 2.");
  stop();model={...next};inputs.forEach((e,i)=>e.value=model[keys[i]]);
  const end=val(8,0);until=end<0?5:Math.min(120,end);
- $("time").max=String(until);$("time").value="0";displayScene(0);
+ $("time").max="1000";$("time").value="0";displayScene(0);
  note(end>120?"Showing the first 120 seconds of this slow scene.":"Measurements applied.");
 }
 function activateFromForm(){if(inputs.some(x=>x.value.trim()===""))throw Error("Enter all six measurements.");configure({...model,...Object.fromEntries(keys.map((k,i)=>[k,Number(inputs[i].value)]))});}
@@ -102,16 +103,16 @@ try {
  $("reset").onclick=()=>{sceneEpoch++;safely(()=>configure(DEFAULT_SCENE));};
  $("static").onclick=()=>{sceneEpoch++;safely(()=>configure({...DEFAULT_SCENE,angle_deg:12,static_friction:0.5}));};
  $("rewind").onclick=()=>{stop();$("time").value="0";displayScene(0);};
- $("time").oninput=()=>{stop();displayScene(Number($("time").value));};
- $("orbit").oninput=()=>displayScene(Number($("time").value),false);
+ $("time").oninput=()=>{stop();displayScene(timeFromSlider());};
+ $("orbit").oninput=()=>displayScene(timeFromSlider(),false);
  $("play").onclick=()=>{
    if(playing){stop();return;}
-   let initial=Number($("time").value);if(initial>=until-0.001)initial=0;
+   let initial=timeFromSlider();if(initial>=until-0.001)initial=0;
    playing=true;const own=++epoch;set("play","Pause");let started;
    const tick=now=>{
      if(!playing||own!==epoch)return;if(started===undefined)started=now;
      const t=Math.min(until,initial+(now-started)/1e3);
-     $("time").value=String(t);displayScene(t);
+     $("time").value=String(Math.round(1000*t/until));displayScene(t);
      if(t>=until){stop();return;}
      raf=requestAnimationFrame(tick);
    };
@@ -128,10 +129,10 @@ try {
    try{if(f.size>262144)throw Error("OBJ exceeds the 256 KiB size limit.");
      const bytes=new Uint8Array(await f.arrayBuffer());if(n!==meshEpoch)return;wire=fitWire(bytes);
      set("meshStatus",f.name+" · "+wire.vertices.length+" vertices · appearance only");
-     displayScene(Number($("time").value));note("Visual mesh loaded. Physics measurements unchanged.");
+     displayScene(timeFromSlider());note("Visual mesh loaded. Physics measurements unchanged.");
    }catch(err){if(n===meshEpoch)note(err.message,true);}
  };
- $("defaultMesh").onclick=()=>{meshEpoch++;safely(()=>{wire=fitWire(new TextEncoder().encode(DEFAULT_OBJ));set("meshStatus","Sculta reference block");displayScene(Number($("time").value));});};
+ $("defaultMesh").onclick=()=>{meshEpoch++;safely(()=>{wire=fitWire(new TextEncoder().encode(DEFAULT_OBJ));set("meshStatus","Sculta reference block");displayScene(timeFromSlider());});};
  $("saveScene").onclick=()=>download("ramp-scene.json",JSON.stringify(model,null,2)+"\n","application/json");
  $("sculta").onclick=()=>download("reference.sculta",SCULTA_SOURCE,"text/plain");
  $("csv").onclick=()=>{
