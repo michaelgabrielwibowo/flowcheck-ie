@@ -1,5 +1,6 @@
 use engineering_workbench::{evaluate,inspect,Step,LIMIT,CYCLE};
 use std::io::{self,Read};
+use engineering_workbench::scene::Ramp;
 fn fail(message:&str)->!{
     eprintln!("{{\"error\":\"{message}\"}}");
     std::process::exit(2);
@@ -18,6 +19,14 @@ fn main(){
            }
            let [a,b,c]=evaluate(id,&values).unwrap_or_else(||fail("invalid_model_input"));
            println!("{{\"version\":1,\"lab\":{id},\"outputs_si\":[{a:e},{b:e},{c:e}]}}");
+       },
+       Some("ramp")=>{
+           let nums:Vec<f64>=args.take(8).map(|x|x.parse().unwrap_or_else(|_|fail("invalid_ramp_number"))).collect();
+           let [length,angle_deg,mass,gravity,mu_s,mu_k,t]=nums.as_slice() else {fail("expected_length_angle_mass_gravity_mu_s_mu_k_t");};
+           let r=Ramp{length:*length,angle_deg:*angle_deg,mass:*mass,gravity:*gravity,mu_s:*mu_s,mu_k:*mu_k};
+           let s=r.sample(*t).unwrap_or_else(||fail("invalid_ramp_domain"));
+           let end=s.end_time.map_or("null".into(), |x|x.to_string());
+           println!("{{\"version\":1,\"distance_m\":{:e},\"speed_m_s\":{:e},\"acceleration_m_s2\":{:e},\"normal_n\":{:e},\"friction_n\":{:e},\"kinetic_j\":{:e},\"dissipated_j\":{:e},\"gravity_released_j\":{:e},\"end_time_s\":{end},\"static_contact\":{},\"effective_time_s\":{:e}}}",s.distance,s.speed,s.acceleration,s.normal,s.friction,s.kinetic,s.dissipated,s.drop_energy,s.static_contact,s.t);
        },
        Some("schedule") if args.next().is_none()=>{
            let mut src=String::new();
@@ -40,6 +49,6 @@ fn main(){
               }
            }
        },
-       _=>fail("use_catalog_eval_or_schedule")
+       _=>fail("use_catalog_eval_schedule_or_ramp")
     }
 }

@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- POLICY -->
+<title>Scene Recreator | Open Engineering Workbench</title>
+<style>
+:root{--bg:#eaf0f5;--ink:#142638;--muted:#405a6d;--dark:#10283d;--accent:#17518b;--line:#cad9e3;--warn:#8b301f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}header{background:var(--dark);color:#fff;padding:24px max(16px,calc((100vw - 1150px)/2));}header a{color:#badfff}h1{font-size:clamp(2.1rem,5vw,3.7rem);letter-spacing:-.045em;line-height:1.05;margin:.25em 0}h2{font-size:1.2rem;margin:0 0 8px}p{margin:.35em 0 .65em}.tag{font-size:.75rem;letter-spacing:.13em;font-weight:800;color:#a3c6de}main{max-width:1180px;margin:auto;padding:15px;display:grid;grid-template-columns:minmax(275px,350px) minmax(0,1fr);gap:12px}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;min-width:0}.flow{display:flex;gap:6px;flex-wrap:wrap;margin:.55em 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fields label{display:grid;gap:3px;font-size:.86rem}.wide{display:grid;grid-template-columns:minmax(100px,1fr) auto;align-items:center;gap:8px}.wide input,.fields input{min-width:0;width:100%}input,button{font:inherit;color:inherit;padding:6px;border:1px solid #869cad;border-radius:7px;background:#fff}button{cursor:pointer;font-weight:650}button.primary{color:white;background:var(--accent);border-color:var(--accent)}a{color:var(--accent)}:focus-visible{outline:3px solid #3098c5;outline-offset:2px}canvas{display:block;width:100%;height:auto;background:#eaf4fb;border-radius:9px;aspect-ratio:960/510}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:6px}.metric{padding:6px 8px;background:#edf5fa;border-left:3px solid #609aca}.metric strong{display:block;font-feature-settings:"tnum"}.note{font-size:.88rem;color:var(--muted)}.error{color:var(--warn)}details{margin:.55em 0}summary{cursor:pointer;font-weight:650}footer{max-width:1180px;margin:auto;padding:0 15px 18px;color:var(--muted);font-size:.86rem}#notice{min-height:1.4em}
+@media(max-width:780px){main{grid-template-columns:1fr}header{padding:18px 14px}main{padding:10px}.panel{padding:11px}}
+</style></head><body>
+<header><div class="tag">RUST / WASM · SCENE RECREATION</div><h1>Scene Recreator</h1><p>Build a 3D ramp from dimensions, add a visual mesh, and replay a physics model you can check.</p><a href="../">Engineering Workbench</a></header>
+<main><aside>
+<section class="panel"><h2>1. Define the physical scene</h2><p class="note">Enter measurements or import a scene JSON. Units are shown beside the fields.</p><div class="fields" id="fields"></div><div class="flow"><button id="apply" class="primary">Apply measurements</button><button id="reset">Reset scene</button></div>
+<div class="flow"><button id="openScene">Import scene JSON</button><button id="saveScene">Export scene JSON</button><input id="sceneFile" type="file" accept=".json,application/json" hidden></div></section>
+<section class="panel"><h2>2. Choose the visual model</h2><p class="note">Import a mesh-only, Z-up OBJ (up to 256 KiB). It is resized to fit the diagram. Geometry never changes the mass, friction or contact law.</p>
+<div class="flow"><button id="openMesh">Import OBJ</button><button id="defaultMesh">Use reference block</button><input id="meshFile" type="file" accept=".obj,text/plain" hidden></div>
+<p id="meshStatus" class="note">Sculta reference block</p>
+<details><summary>Sculta and asset sources</summary><p class="note">Export a mesh-only OBJ from <a href="https://github.com/wrong-nebula/sculta/blob/main/docs/reference/language-and-formats.md">Sculta</a>. For <a href="https://docs.omniverse.nvidia.com/usd/latest/usd_content_samples/downloadable_packs.html">NVIDIA SimReady</a> or <a href="https://github.khronos.org/glTF-Assets/">Khronos</a> models, check that asset’s license, convert to OBJ in your modeling tool, then simplify if needed. Imported textures, OpenUSD physics and material metadata are not read.</p><button id="sculta">Download editable Sculta example</button></details>
+</section>
+</aside><div>
+<section class="panel"><h2>3. Replay the experiment</h2>
+<canvas id="canvas" width="960" height="510" role="img" aria-label="3D incline showing the block at the selected simulation time"></canvas>
+<div class="flow"><button id="play" class="primary">Play</button><button id="rewind">Back to start</button><button id="static">Try static friction</button></div>
+<label class="wide"><input id="time" type="range" min="0" max="3" value="0" step="0.001" aria-label="Simulation time"><output id="timeLabel">0.000 s</output></label>
+<label class="wide"><input id="orbit" type="range" min="-180" max="180" value="-30" step="1" aria-label="View angle"><span>Orbit view</span></label>
+<p id="notice" class="note" role="status"></p><div id="summary" class="note"></div>
+<div class="stats" id="stats"></div>
+<div class="flow"><button id="csv">Export trajectory CSV</button></div>
+<details open><summary>Physics assumptions</summary><p class="note">An ideal block starts from rest on a fixed plane. Gravity and dry Coulomb friction act along a single axis; there is no tipping, deformation, rotation or rolling. The solver ends exactly at the ramp boundary and does not simulate the impact afterward. The visual block represents a point contact.</p></details>
+</section></div></main><footer>Local computation only. Educational model, not a safety or design approval tool.</footer>
+<!-- SCRIPT -->
+</body></html>

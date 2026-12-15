@@ -11,6 +11,10 @@ Six teaching labs in one browser workbench. All unit conversions, physical calcu
 
 Open `index.html` directly or use the [public workbench](https://michaelgabrielwibowo.github.io/flowcheck-ie/workbench/). No input leaves the page by design. These are limited models that make their assumptions visible, not professional design verification. The original FlowCheck stays at the parent website; this scheduling lab is a smaller Rust port with its own interface.
 
+## Recreate a scene
+
+[Scene Recreator](recreate/README.md) accepts measured dimensions, a versioned JSON scene or a local OBJ wireframe. The first replay is an analytical ramp/contact model.
+
 ## Agent interface
 
 Toolchain: Rust 1.85.1 or compatible. No Cargo dependencies. From this directory:

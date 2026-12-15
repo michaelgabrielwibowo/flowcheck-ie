@@ -39,3 +39,26 @@ schedule([[0,4,0,0],[1,6,4,1],[2,3,5,2],[2,2,6,4]]);
 schedule([[0,1,0,2],[1,1,0,1]]);
 assert.ok(Number.isNaN(rust.lab_value(2,0,12,20,5,51,1,51,0,0)));
 console.log("Verified offline CSP hash, import-free Wasm, parity for all six lab models, two invalid fixtures, and unit rejection.");
+const sceneHTML=fs.readFileSync("recreate/index.html","utf8");
+const sceneCode=sceneHTML.match(/<script>([\s\S]*?)<\/script>/)[1];
+assert.ok(sceneHTML.includes("sha256-"+crypto.createHash("sha256").update(sceneCode).digest("base64")));
+assert.deepEqual(Buffer.from(sceneCode.match(/const WASM="([^"]+)"/)[1],"base64"),bytes);
+for(const angle of [12,30,50]) for(const time of [0,0.25,1,5]){
+ const p=[4,angle,2,9.81,0.30,0.20,time];
+ const r=invoke(["ramp",...p.map(String)]);
+ assert.equal(r.status,0);
+ const names=["distance_m","speed_m_s","acceleration_m_s2","normal_n","friction_n","kinetic_j","dissipated_j","gravity_released_j","end_time_s","static_contact","effective_time_s"];
+ names.forEach((name,i)=>{
+   const w=rust.ramp_value(i,...p), n=r.data[name]===null?-1:Number(r.data[name]);
+   assert.ok(Math.abs(w-n)<=1e-14*Math.max(1,Math.abs(n)),name);
+ });
+}
+for (const file of ["reference.obj","sculta-block.obj"]){
+const obj=fs.readFileSync("recreate/"+file);
+assert.equal(rust.mesh_reset(),0);
+for(const b of obj)assert.equal(rust.mesh_byte(b),0);
+assert.equal(rust.mesh_parse(),0);
+assert.equal(rust.mesh_count(0),8);
+assert.equal(rust.mesh_count(1),24);
+}
+console.log("Verified ramp physics parity in 12 cases, artifact integrity, and reference OBJ parsing.");

@@ -1,0 +1,2 @@
+# Model in metres. Export OBJ (Z up) to the scene recreator.
+block = box(0.60, 0.40, 0.25)
